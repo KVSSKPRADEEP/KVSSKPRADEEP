@@ -1,10 +1,10 @@
 <div align="center">
 
-# Pradeep K V S S
+# Pradeep K
 
 **Operations & Program Manager · Security & Risk Leader · Former Assistant Commandant**
 
-Hyderabad, Telangana · Open to Bengaluru & hybrid · Immediate joiner
+· Open to Bengaluru & hybrid · Immediate joiner
 
 [![Open Portfolio](https://img.shields.io/badge/Explore-Interactive_Portfolio-3C7BEA?style=for-the-badge)](https://KVSSKPRADEEP.github.io/KVSSKPRADEEP/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/pradeepkvssk)
