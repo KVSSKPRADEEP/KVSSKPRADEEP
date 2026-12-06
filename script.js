@@ -9,7 +9,6 @@
     document.head.append(style);
   };
 
-  // Keep the in-page navigation available on small screens instead of hiding it.
   addStyle(`
     @media (max-width: 800px) {
       .navin { height: auto !important; min-height: 66px; flex-wrap: wrap; gap: 0 12px; }
@@ -23,7 +22,22 @@
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
     }
+
+    /* Give all four impact figures one clear, consistent size. Labels remain unchanged. */
+    .stats .stat strong { font-size: clamp(2.25rem, 4vw, 3rem); line-height: 1.05; }
+    .stats .stat strong .counter,
+    .stats .stat strong .metric-suffix { font-size: inherit; }
   `);
+
+  // Remove a mistakenly pasted CSS snippet if it was parsed as visible page text.
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const strayCssNodes = [];
+  while (walker.nextNode()) {
+    if (walker.currentNode.textContent.includes('.stats .stat strong') && walker.currentNode.textContent.includes('metric-suffix')) {
+      strayCssNodes.push(walker.currentNode);
+    }
+  }
+  strayCssNodes.forEach((node) => node.remove());
 
   const nav = document.querySelector('.navlinks');
   if (nav && !nav.querySelector('a[href="#contact"]')) {
@@ -57,7 +71,6 @@
   window.addEventListener('resize', updateProgress, { passive: true });
   updateProgress();
 
-  // Animate metric values when they become visible.
   const counters = document.querySelectorAll('.counter');
   const setCounter = (counter, value) => {
     counter.textContent = `${value}${counter.dataset.suffix || ''}`;
@@ -112,7 +125,6 @@
     });
   });
 
-  // Keep the percentage symbol aligned with its animated metric value.
   document.querySelectorAll('.stat strong').forEach((metric) => {
     [...metric.childNodes].forEach((node) => {
       if (node.nodeType !== Node.TEXT_NODE || !node.textContent.includes('%')) return;
@@ -131,13 +143,10 @@
     });
   });
 
-  // Rotate the hero phrase. When reduced motion is enabled, swap whole phrases
-  // without the typing animation so the content still changes accessibly.
   const typed = document.getElementById('typed');
   if (typed) {
     const words = ['resilient operations', 'security-first programs', 'high-trust teams', 'measurable outcomes', 'applied technology'];
     let wordIndex = 0;
-
     if (reduceMotion) {
       window.setInterval(() => {
         wordIndex = (wordIndex + 1) % words.length;
@@ -165,7 +174,6 @@
     }
   }
 
-  // Draw the lightweight animated hero constellation.
   const canvas = document.getElementById('constellation');
   const context = canvas && canvas.getContext('2d');
   if (canvas && context && !reduceMotion) {
@@ -173,7 +181,6 @@
     let width = 0;
     let height = 0;
     let frame = 0;
-
     const resizeCanvas = () => {
       const rect = canvas.getBoundingClientRect();
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -189,7 +196,6 @@
         vy: (Math.random() - 0.5) * 0.22,
       }));
     };
-
     const draw = () => {
       context.clearRect(0, 0, width, height);
       points.forEach((point, index) => {
@@ -218,16 +224,12 @@
       });
       frame = window.requestAnimationFrame(draw);
     };
-
     resizeCanvas();
     draw();
     window.addEventListener('resize', resizeCanvas, { passive: true });
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        window.cancelAnimationFrame(frame);
-      } else {
-        frame = window.requestAnimationFrame(draw);
-      }
+      if (document.hidden) window.cancelAnimationFrame(frame);
+      else frame = window.requestAnimationFrame(draw);
     });
   }
 })();
