@@ -1,76 +1,162 @@
-<!-- Subtle, lightweight professional profile header -->
+<!-- Professional GitHub Profile -->
+
+<h1 align="center">Pradeep K V S S</h1>
+
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,100:2563eb&height=110&section=header&text=Pradeep%20K%20V%20S%20S&fontSize=34&fontColor=ffffff&desc=Cybersecurity%20%7C%20AI%20%7C%20Cloud%20%7C%20DevOps&descSize=15&descAlignY=68&fontAlignY=42" />
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=28&duration=3000&pause=1200&color=2563EB&center=true&vCenter=true&width=800&lines=Pradeep+K+V+S+S;Cybersecurity+%26+AI+Engineer;Cloud+%7C+Data+%7C+DevOps" alt="Pradeep K V S S — Cybersecurity, AI, Cloud and DevOps" />
-  </picture>
+  <strong>Operations &amp; Program Manager · Security &amp; Risk Leader · Former Assistant Commandant</strong>
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/pradeepkvssk"><img src="https://img.shields.io/badge/LinkedIn-Professional_Profile-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://medium.com/@kvsskpradeep"><img src="https://img.shields.io/badge/Medium-Writing-12100E?style=for-the-badge&logo=medium&logoColor=white" alt="Medium" /></a>
+  Hyderabad, Telangana · Open to Bengaluru &amp; Hybrid · Immediate Joiner
+</p>
+
+<p align="center">
+  <a href="mailto:xyz@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://linkedin.com/in/xyz"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="https://github.com/KVSSKPRADEEP"><img src="https://img.shields.io/badge/GitHub-Portfolio-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
 </p>
 
-## Professional Summary
+## About
 
-Electronics and Computer Engineering graduate focused on **cybersecurity, artificial intelligence, embedded systems, data science, cloud computing, and DevOps**.
+Operations and program leader with 4+ years of experience across defense, enterprise customer success, EdTech, consulting, and cybersecurity. Former **Assistant Commandant, Indian Coast Guard**, with a record of leading teams through high-consequence security and crisis operations.
 
-I work at the intersection of secure engineering and intelligent systems—building practical projects across security research, machine learning, computer vision, infrastructure automation, and cloud deployment.
+I combine:
 
-### Focus Areas
+- **Operational leadership**: crisis response, control-room operations, resource planning, SOP design, and quality assurance
+- **Program and client delivery**: multi-project governance, stakeholder alignment, readiness programs, renewals, and upsell
+- **Security and compliance**: maritime security, critical-infrastructure protection, compliance audits, and risk governance
+- **Technical fluency**: AWS, Docker, Kubernetes, Git, Jenkins, data analytics, digital forensics, AI/ML, and network security
 
-- Cybersecurity, embedded security, vulnerability research, and defensive engineering
-- Machine learning, data mining, statistical analysis, and computer vision
-- Cloud infrastructure, containers, Kubernetes, infrastructure-as-code, and automation
-- Building reliable, maintainable solutions through collaborative open-source work
+## Impact
 
-## Technical Portfolio
+| Area | Achievement |
+|---|---|
+| **Turnaround time** | Reduced by **70%** through redesigned SOP and quality-assurance frameworks |
+| **Safety performance** | Reduced safety incidents by **50%** |
+| **Enterprise revenue** | Managed accounts worth **INR 70–90 Lakhs** |
+| **Retention and growth** | Delivered **72% retention** and **60% upsell** across 7+ enterprise accounts |
+| **Program delivery** | Managed **35+ programs** and 17+ stakeholders |
+| **Training reach** | Delivered role-readiness programs for **250+** mid-to-senior professionals |
+| **Team leadership** | Led teams of **45–60** and crisis-response teams of **9** |
+| **Learner success** | Led a volunteer cohort of **70–80 learners**; recognized for learner ROI |
 
-| Project | Scope | Technology |
-|---|---|---|
-| [Social Engineering Attack Prediction](https://github.com/KVSSKPRADEEP/DataWareHousing-Mining_SocialEnggAttack_prediction) | Predictive data-mining analysis for social engineering attack categories | Python, Jupyter Notebook |
-| [Malware Detection Using Machine Learning](https://github.com/KVSSKPRADEEP/Malware-Detection-using-Machine-Learning) | Experimental Android malware detection using machine-learning approaches | Python, Machine Learning |
-| [Kubernetes on EC2](https://github.com/KVSSKPRADEEP/Kubernetes-via-ec2-deploy) | Automated deployment of Kubernetes infrastructure on AWS EC2 | Kubernetes, Docker, AWS, Ansible |
-| [Blood Bank System](https://github.com/KVSSKPRADEEP/KLBloodBankSystem) | Authenticated information collection and verification | Python |
-| [Mood-Based Food Recommender](https://github.com/KVSSKPRADEEP/mood-based-food-recommender) | Personalized restaurant recommendations based on mood and preferences | Python |
-| [Augmented Face Detection](https://github.com/KVSSKPRADEEP/augmented_face_detection) | Computer-vision face detection implementation | Python, OpenCV |
+## Leadership &amp; Operations
 
-## Core Skills
+- Crisis, incident, HADR, and maritime-security response
+- Control-room planning and critical-process operations
+- Strategic planning, capability development, and resource allocation
+- SOP and quality-framework design
+- Compliance audits and governance reviews
+- Operational risk, escalation management, and executive reporting
+- Leadership simulations and personnel readiness programs
+- Cross-functional team and stakeholder management
+
+## Customer Success &amp; Program Management
+
+- Enterprise account ownership and client advisory
+- Structured onboarding and product adoption
+- Renewal, retention, and upsell strategy
+- SLA delivery and escalation resolution
+- Multi-project planning and schedule governance
+- Requirements translation and delivery alignment
+- Executive governance reviews and CSAT improvement
+- Role-readiness curriculum design and progress reporting
+
+## Technical &amp; Security Skills
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white" alt="C" />
-  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas" />
-  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />
-  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV" />
   <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white" alt="AWS" />
-  <img src="https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white" alt="Azure" />
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
   <img src="https://img.shields.io/badge/Kubernetes-326CE6?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes" />
-  <img src="https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white" alt="Terraform" />
-  <img src="https://img.shields.io/badge/Ansible-EE0000?style=flat-square&logo=ansible&logoColor=white" alt="Ansible" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
   <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
+  <img src="https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white" alt="Jenkins" />
+  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV" />
+  <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/Digital_Forensics-111827?style=flat-square&logo=databricks&logoColor=white" alt="Digital Forensics" />
 </p>
 
-## Publication
+- Cloud deployment, autoscaling, load-balancing, containerization, and CI/CD
+- Network security fundamentals — NSE Level 2
+- Cybercrime analysis, digital evidence, incident-response exposure, and forensic reporting
+- Data analytics, process auditing, trend analysis, and anomaly detection
+- AI/ML concepts, computer vision, hardware-trojan detection, and research
 
-**Hardware Trojan Detection for Gate-Level ICs Using AI & ML**
+## Professional Experience
 
-Published in *Digital Forensics (4N6), Volume III, Issue IV* · November 2021 · ISSN 2582-1172
+### Assistant Commandant | Indian Coast Guard | Government of India
+**Jun 2024 – Aug 2026 · Pan-India Coastal, Maritime &amp; Port Security**
 
-- [View on GitHub](https://github.com/KVSSKPRADEEP/KVSSKPRADEEP/blob/main/Assests/Paper%20on%20AI/Hardware%20Trojan%20Detection%20Research%20Paper.pdf)
+- Advised senior command on strategy through one-year roadmaps, capability plans, resource-allocation models, dashboards, and executive reporting.
+- Directed crisis response, HADR, maritime-security operations, cross-functional coordination, and critical-infrastructure protection.
+- Led a 9-member response team through a crisis using structured SOPs, stakeholder alignment, and risk-management protocols.
+- Designed risk-compliance SOP and QA frameworks that cut turnaround time by 70% and safety incidents by 50%.
+- Conducted compliance audits and governance reviews against safety and quality standards.
+- Managed control-room duty and designed leadership simulations for 25+ personnel.
+
+### Client Success Manager | AntWalk
+**Dec 2023 – Jul 2024 · Bengaluru**
+
+- Served as the single point of contact for 7+ enterprise accounts worth INR 70–90 Lakhs.
+- Delivered 72% retention and 60% upsell through onboarding, adoption, escalation resolution, and SOP-driven service delivery.
+
+### Operations &amp; Program Manager | AntWalk
+**Oct 2022 – Dec 2023 · Bengaluru**
+
+- Managed concurrent client programs, schedules, readiness curricula, stakeholder coordination, and progress reporting.
+- Delivered role-readiness programs for 250+ mid-senior professionals and enterprise clients.
+
+### Internship Experience
+
+- **EY — Data Analytics &amp; Process Audit:** audited operational processes and policies, analyzed datasets, identified control gaps, and supported risk-based recommendations.
+- **Gurgaon Police — Cybercrime &amp; Digital Forensics:** studied live cybercrime cases involving social-media crimes, cloning, and forgery.
+- **Linux World — Cloud &amp; DevOps:** AWS deployments, Docker/Kubernetes orchestration, ELB autoscaling, Git, Jenkins, and automated testing.
+
+## Selected Project Delivery
+
+| Engagement | Scope | Outcome / Highlights |
+|---|---|---|
+| **Vessel Interior Overhaul &amp; Infrastructure Modernization** · Indian Navy | End-to-end planning, feasibility, structural constraints, resource allocation, SOPs, and execution readiness | **70% CSAT**; cross-functional alignment across leadership, engineering, and vendors |
+| **Sales Excellence &amp; Risk Analysis** · Kotak Mahindra Bank | Sales enablement, risk diagnostics, BFSI governance, and compliance controls | **82% CSAT**; improved leadership accountability and portfolio growth |
+| **Healthcare Operations &amp; Revenue Growth** · Cloudnine Hospitals | Patient lifecycle workflows, conversion bottleneck analysis, KPI tracking, and process frameworks | **84% CSAT**; improved IP/OP operations and turnaround time |
+| **Enterprise Product Enablement** · Turtlemint | Product delivery, requirements translation, SLA adherence, and cross-functional coordination | **92% CSAT**; accelerated delivery and improved stakeholder satisfaction |
+| **Executive Account &amp; Infrastructure Delivery** · Cloud4C | Executive governance, risk assessment, escalation management, and service delivery | **75% CSAT**; strengthened C-suite alignment and SLA compliance |
+
+## Publication &amp; Research
+
+**Hardware Trojan Detection for Gate-Level ICs Using AI &amp; ML**
+
+Published in *Digital Forensics (4N6), Vol. III, Issue IV* · November 2021 · ISSN 2582-1172
+
+- [View research paper](https://github.com/KVSSKPRADEEP/KVSSKPRADEEP/blob/main/Assests/Paper%20on%20AI/Hardware%20Trojan%20Detection%20Research%20Paper.pdf)
 - [Download PDF](https://raw.githubusercontent.com/KVSSKPRADEEP/KVSSKPRADEEP/main/Assests/Paper%20on%20AI/Hardware%20Trojan%20Detection%20Research%20Paper.pdf)
 
-## Professional Network
+## Certifications &amp; Education
 
-I welcome conversations about cybersecurity, AI engineering, cloud infrastructure, data science, research, and open-source collaboration.
+- **CISM — Certified Information Security Manager** · In progress · Expected March 2027
+- **NSE Level 2 — Network Security Expert** · Completed
+- **GIS — Geographic Information Systems** · Completed
+- **Introduction to Deep Learning with OpenCV** · Completed
+- **B.Tech, Electronics and Computer Science Engineering** — KL University · 2018–2022
+- **Officer Training** — Indian Naval Academy, Ezhimala · 2024
 
-- [LinkedIn](https://www.linkedin.com/in/pradeepkvssk)
-- [Medium](https://medium.com/@kvsskpradeep)
+## Recognition
+
+- **Badge of Appreciation** — One of 15 Learner Success Heads recognized for learner ROI at ARTH / Linux World
+- **Taekwondo Green Belt** — Bronze Medal at the National Championships conducted by the Indian Taekwondo Federation · Dec 2022
+
+## Languages
+
+- Telugu — Native / Bilingual
+- English — Full Professional
+- Hindi — Professional Working
+
+## Connect
+
+Open to opportunities across **program management, operations, customer success, enterprise delivery, security operations, risk, compliance, and information security governance**.
+
+- [LinkedIn](https://linkedin.com/in/xyz)
+- [Email](mailto:xyz@gmail.com)
 - [GitHub](https://github.com/KVSSKPRADEEP)
