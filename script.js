@@ -1,0 +1,21 @@
+ <script>
+    (()=>{
+      'use strict';
+      const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('year').textContent=new Date().getFullYear();
+      const progress=document.getElementById('progress');
+      const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'};
+      addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+      const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target)}}),{threshold:.12});
+      document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+      const countObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const el=e.target,target=Number(el.dataset.target),suffix=el.dataset.suffix||'',duration=1100,start=performance.now();if(reduce){el.textContent=target+suffix;countObserver.unobserve(el);return}const tick=now=>{const p=Math.min((now-start)/duration,1),ease=1-Math.pow(1-p,3);el.textContent=Math.round(target*ease)+suffix;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);countObserver.unobserve(el)}}),{threshold:.7});
+      document.querySelectorAll('.counter').forEach(el=>countObserver.observe(el));
+      document.querySelectorAll('[data-skill-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-skill-filter]').forEach(b=>b.classList.toggle('active',b===btn));const filter=btn.dataset.skillFilter;document.querySelectorAll('#skillGrid .skill').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter})}));
+      document.querySelectorAll('[data-project-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-project-filter]').forEach(b=>b.classList.toggle('active',b===btn));const filter=btn.dataset.projectFilter;document.querySelectorAll('#projectGrid .project').forEach(card=>{const show=filter==='all'||card.dataset.category===filter;card.classList.toggle('hide',!show);if(show){card.classList.remove('enter');requestAnimationFrame(()=>card.classList.add('enter'))}})}));
+      const sections=[...document.querySelectorAll('main section[id]')],navLinks=[...document.querySelectorAll('.navlinks a')];
+      const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)navLinks.forEach(link=>link.classList.toggle('active',link.hash==='#+e.target.id'))}),{rootMargin:'-35% 0px -55% 0px'});
+      sections.forEach(s=>navObserver.observe(s));
+      if(!reduce){const words=['resilient operations','security-first programs','high-trust teams','measurable outcomes','applied technology'];const target=document.getElementById('typed');let word=0,index=words[0].length,deleting=true;function type(){const current=words[word];if(deleting){index--;target.textContent=current.slice(0,index);if(index<=0){deleting=false;word=(word+1)%words.length;setTimeout(type,280);return}}else{index++;target.textContent=words[word].slice(0,index);if(index>=words[word].length){deleting=true;setTimeout(type,1450);return}}setTimeout(type,deleting?42:68)}setTimeout(type,1400);
+        const canvas=document.getElementById('constellation'),ctx=canvas.getContext('2d');if(ctx){let points=[],w=0,h=0,raf;function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);points=Array.from({length:Math.min(62,Math.floor(w/18))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.24,vy:(Math.random()-.5)*.24}))}function draw(){ctx.clearRect(0,0,w,h);for(let i=0;i<points.length;i++){const p=points[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,1.2,0,Math.PI*2);ctx.fillStyle='rgba(121,179,255,.48)';ctx.fill();for(let j=i+1;j<points.length;j++){const q=points[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<115){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(98,225,210,${.11*(1-d/115)})`;ctx.stroke()}}}raf=requestAnimationFrame(draw)}resize();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();draw()},{passive:true});}}
+    })();
+  </script>
