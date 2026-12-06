@@ -1,21 +1,173 @@
- <script>
-    (()=>{
-      'use strict';
-      const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.getElementById('year').textContent=new Date().getFullYear();
-      const progress=document.getElementById('progress');
-      const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'};
-      addEventListener('scroll',updateProgress,{passive:true});updateProgress();
-      const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target)}}),{threshold:.12});
-      document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
-      const countObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const el=e.target,target=Number(el.dataset.target),suffix=el.dataset.suffix||'',duration=1100,start=performance.now();if(reduce){el.textContent=target+suffix;countObserver.unobserve(el);return}const tick=now=>{const p=Math.min((now-start)/duration,1),ease=1-Math.pow(1-p,3);el.textContent=Math.round(target*ease)+suffix;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);countObserver.unobserve(el)}}),{threshold:.7});
-      document.querySelectorAll('.counter').forEach(el=>countObserver.observe(el));
-      document.querySelectorAll('[data-skill-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-skill-filter]').forEach(b=>b.classList.toggle('active',b===btn));const filter=btn.dataset.skillFilter;document.querySelectorAll('#skillGrid .skill').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter})}));
-      document.querySelectorAll('[data-project-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-project-filter]').forEach(b=>b.classList.toggle('active',b===btn));const filter=btn.dataset.projectFilter;document.querySelectorAll('#projectGrid .project').forEach(card=>{const show=filter==='all'||card.dataset.category===filter;card.classList.toggle('hide',!show);if(show){card.classList.remove('enter');requestAnimationFrame(()=>card.classList.add('enter'))}})}));
-      const sections=[...document.querySelectorAll('main section[id]')],navLinks=[...document.querySelectorAll('.navlinks a')];
-      const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)navLinks.forEach(link=>link.classList.toggle('active',link.hash==='#+e.target.id'))}),{rootMargin:'-35% 0px -55% 0px'});
-      sections.forEach(s=>navObserver.observe(s));
-      if(!reduce){const words=['resilient operations','security-first programs','high-trust teams','measurable outcomes','applied technology'];const target=document.getElementById('typed');let word=0,index=words[0].length,deleting=true;function type(){const current=words[word];if(deleting){index--;target.textContent=current.slice(0,index);if(index<=0){deleting=false;word=(word+1)%words.length;setTimeout(type,280);return}}else{index++;target.textContent=words[word].slice(0,index);if(index>=words[word].length){deleting=true;setTimeout(type,1450);return}}setTimeout(type,deleting?42:68)}setTimeout(type,1400);
-        const canvas=document.getElementById('constellation'),ctx=canvas.getContext('2d');if(ctx){let points=[],w=0,h=0,raf;function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);points=Array.from({length:Math.min(62,Math.floor(w/18))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.24,vy:(Math.random()-.5)*.24}))}function draw(){ctx.clearRect(0,0,w,h);for(let i=0;i<points.length;i++){const p=points[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,1.2,0,Math.PI*2);ctx.fillStyle='rgba(121,179,255,.48)';ctx.fill();for(let j=i+1;j<points.length;j++){const q=points[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<115){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(98,225,210,${.11*(1-d/115)})`;ctx.stroke()}}}raf=requestAnimationFrame(draw)}resize();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();draw()},{passive:true});}}
-    })();
-  </script>
+(() => {
+  'use strict';
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const year = $('#year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  const progress = $('#progress');
+  const updateProgress = () => {
+    if (!progress) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress, { passive: true });
+  updateProgress();
+
+  const revealItems = $$('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealItems.forEach(item => revealObserver.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add('visible'));
+  }
+
+  if ('IntersectionObserver' in window) {
+    const countObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const element = entry.target;
+        const target = Number(element.dataset.target);
+        if (!Number.isFinite(target)) return;
+        const suffix = element.dataset.suffix || '';
+        const start = performance.now();
+        const duration = reduceMotion ? 0 : 900;
+        const tick = now => {
+          const fraction = duration ? Math.min((now - start) / duration, 1) : 1;
+          const eased = 1 - (1 - fraction) ** 3;
+          element.textContent = `${Math.round(target * eased)}${suffix}`;
+          if (fraction < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        observer.unobserve(element);
+      });
+    }, { threshold: 0.45 });
+    $$('.counter').forEach(counter => countObserver.observe(counter));
+  } else {
+    $$('.counter').forEach(counter => { counter.textContent = `${counter.dataset.target || 0}${counter.dataset.suffix || ''}`; });
+  }
+
+  const setupFilter = (buttonSelector, itemSelector, dataKey, allValue) => {
+    const buttons = $$(buttonSelector);
+    const items = $$(itemSelector);
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const filter = button.dataset[dataKey];
+      buttons.forEach(item => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      items.forEach(item => {
+        const show = filter === allValue || item.dataset.category === filter;
+        item.hidden = !show;
+      });
+    }));
+  };
+  setupFilter('[data-skill-filter]', '.skill', 'skillFilter', 'all');
+  setupFilter('[data-project-filter]', '.project', 'projectFilter', 'all');
+
+  const navLinks = $$('.navlinks a');
+  const sections = $$('main section[id]');
+  if ('IntersectionObserver' in window && navLinks.length) {
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => link.classList.toggle('active', link.hash === `#${entry.target.id}`));
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach(section => navObserver.observe(section));
+  }
+
+  const typed = $('#typed');
+  if (typed && !reduceMotion) {
+    const words = ['resilient operations', 'security-first programs', 'high-trust teams', 'measurable outcomes', 'applied technology'];
+    let wordIndex = 0;
+    let characterIndex = words[0].length;
+    let deleting = true;
+    const type = () => {
+      const word = words[wordIndex];
+      characterIndex += deleting ? -1 : 1;
+      typed.textContent = word.slice(0, Math.max(0, characterIndex));
+      let delay = deleting ? 38 : 65;
+      if (characterIndex <= 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        delay = 250;
+      } else if (characterIndex >= words[wordIndex].length) {
+        deleting = true;
+        delay = 1500;
+      }
+      window.setTimeout(type, delay);
+    };
+    window.setTimeout(type, 1600);
+  }
+
+  const canvas = $('#constellation');
+  const context = canvas?.getContext?.('2d');
+  if (canvas && context && !reduceMotion) {
+    let width = 0;
+    let height = 0;
+    let points = [];
+    let frame = 0;
+    let animationId = 0;
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.min(64, Math.max(20, Math.floor(width / 18)));
+      points = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22
+      }));
+    };
+    const draw = () => {
+      context.clearRect(0, 0, width, height);
+      points.forEach((point, index) => {
+        point.x += point.vx;
+        point.y += point.vy;
+        if (point.x < 0 || point.x > width) point.vx *= -1;
+        if (point.y < 0 || point.y > height) point.vy *= -1;
+        context.fillStyle = 'rgba(126,185,235,.58)';
+        context.fillRect(point.x, point.y, 2, 2);
+        for (let otherIndex = index + 1; otherIndex < points.length; otherIndex++) {
+          const other = points[otherIndex];
+          const dx = point.x - other.x;
+          const dy = point.y - other.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < 105) {
+            context.strokeStyle = `rgba(98,225,210,${(1 - distance / 105) * 0.13})`;
+            context.beginPath();
+            context.moveTo(point.x, point.y);
+            context.lineTo(other.x, other.y);
+            context.stroke();
+          }
+        }
+      });
+      if (++frame % 2 === 0) animationId = window.requestAnimationFrame(draw);
+    };
+    resize();
+    animationId = window.requestAnimationFrame(draw);
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) window.cancelAnimationFrame(animationId);
+      else animationId = window.requestAnimationFrame(draw);
+    });
+  }
+})();
