@@ -47,6 +47,6 @@ See the [interactive portfolio](https://KVSSKPRADEEP.github.io/KVSSKPRADEEP/) fo
 
 ## Connect
 
-- [LinkedIn](https://linkedin.com/in/pradeepkvssk)
+- [LinkedIn](https://linkedin.com/in/kvsskpradeep)
 - [GitHub](https://github.com/KVSSKPRADEEP)
-- [Email](mailto:xyz@gmail.com)
+- [Email](mailto:kvsskpradeep@gmail.com)
