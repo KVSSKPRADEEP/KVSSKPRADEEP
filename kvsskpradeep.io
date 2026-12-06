@@ -7,7 +7,7 @@ Here are some ideas to get you started:
 
 ## Holla <img src="https://github.com/TheDudeThatCode/TheDudeThatCode/blob/master/Assets/Hi.gif" width="20px"> <𝚌𝚘𝚍𝚎𝚛𝚜/>! , I am Pr@deep👨‍🎓
 [![Open Source Love](https://badges.frapsoft.com/os/v2/open-source.svg?v=103)](https://github.com/KVSSKPRADEEP)
-[![Linkedin Badge](https://img.shields.io/badge/-Pradeep%20Kvssk-blue?style=social&logo=Linkedin&logoColor=blue&link=https://www.linkedin.com/in/pradeepkvssk/)](https://www.linkedin.com/in/pradeepkvssk/) 
+[![Linkedin Badge](https://img.shields.io/badge/-Pradeep%20Kvssk-blue?style=social&logo=Linkedin&logoColor=blue&link=https://www.linkedin.com/in/kvsskpradeep/)](https://www.linkedin.com/in/kvsskpradeep/) 
 [![GitHub followers](https://img.shields.io/github/followers/KVSSKPRADEEP?label=Follow&style=social)](https://github.com/KVSSKPRADEEP/?tab=follow)
 
 <ul text-indent="5px">
@@ -36,8 +36,10 @@ As a person,
  </td></tr></table>
 
 <!--Header-->
- 
 
+# Technical Paper Published 🛠 
+<br> <li> Hardware Trojan Detection For Gate-Level ICs Using AI&ML | Digital Forensics (4N6), Vol. III, Issue IV, Nov 2021 | ISSN 2582-1172 </li> </br>
+<iframe src="Assests/Paper on AI/Hardware Trojan Detection Research Paper.pdf" width="600" height="400"></iframe>
  
 <!--technical skills-->
 
@@ -123,8 +125,6 @@ but also gives you various benefits which can improve the quality of your life. 
 
 <!--Github Progess bar-->
 
-# Quick Overview <img src="https://github.com/TheDudeThatCode/TheDudeThatCode/blob/master/Assets/Earth.gif" width="24px">
-    
 <a href="https://github.com/KVSSKPRADEEP/github-readme-stats">
   <img align="center" src="https://github-readme-stats.anuraghazra1.vercel.app/api?username=KVSSKPRADEEP&show_icons=true&include_all_commits=true&theme=radical" alt="Pradeep's  stats" />
 </a>
