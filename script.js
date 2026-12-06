@@ -33,8 +33,6 @@
     nav.append(contactLink);
   }
 
-  // Reveal sections as they enter the viewport. The inline page script is
-  // intentionally blocked by the site's strict script-src 'self' policy.
   const revealItems = document.querySelectorAll('.reveal');
   if (reduceMotion || !('IntersectionObserver' in window)) {
     revealItems.forEach((section) => section.classList.add('visible'));
@@ -133,29 +131,38 @@
     });
   });
 
-  // Type the rotating hero phrase; honor the operating system motion setting.
+  // Rotate the hero phrase. When reduced motion is enabled, swap whole phrases
+  // without the typing animation so the content still changes accessibly.
   const typed = document.getElementById('typed');
-  if (typed && !reduceMotion) {
+  if (typed) {
     const words = ['resilient operations', 'security-first programs', 'high-trust teams', 'measurable outcomes', 'applied technology'];
     let wordIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
-    const typeNext = () => {
-      const word = words[wordIndex];
-      charIndex += deleting ? -1 : 1;
-      typed.textContent = word.slice(0, charIndex);
-      let delay = deleting ? 45 : 85;
-      if (!deleting && charIndex === word.length) {
-        deleting = true;
-        delay = 1400;
-      } else if (deleting && charIndex === 0) {
-        deleting = false;
+
+    if (reduceMotion) {
+      window.setInterval(() => {
         wordIndex = (wordIndex + 1) % words.length;
-        delay = 350;
-      }
-      window.setTimeout(typeNext, delay);
-    };
-    typeNext();
+        typed.textContent = words[wordIndex];
+      }, 3500);
+    } else {
+      let charIndex = 0;
+      let deleting = false;
+      const typeNext = () => {
+        const word = words[wordIndex];
+        charIndex += deleting ? -1 : 1;
+        typed.textContent = word.slice(0, charIndex);
+        let delay = deleting ? 45 : 85;
+        if (!deleting && charIndex === word.length) {
+          deleting = true;
+          delay = 1400;
+        } else if (deleting && charIndex === 0) {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+          delay = 350;
+        }
+        window.setTimeout(typeNext, delay);
+      };
+      typeNext();
+    }
   }
 
   // Draw the lightweight animated hero constellation.
