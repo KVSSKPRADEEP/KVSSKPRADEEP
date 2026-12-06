@@ -6,42 +6,32 @@
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reduceMotion = motionQuery.matches;
 
-  // Small, self-contained motion layer. The site already permits inline styles in
-  // its CSP; keeping these rules here avoids another render-blocking asset.
-  const motionStyles = document.createElement('style');
-  motionStyles.textContent = `
-    #progress { transform: scaleX(0); transform-origin: left center; will-change: transform; }
-    .filter-item { transition: opacity 220ms ease, transform 220ms ease; }
-    .filter-item.is-entering { opacity: 0; transform: translateY(8px); }
-    .filter-item.is-leaving { opacity: 0; transform: translateY(-6px); pointer-events: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .filter-item { transition: none !important; }
-    }
-  `;
-  document.head.append(motionStyles);
-
   const year = $('#year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // Scroll progress is updated at most once per paint, even if several scroll
-  // events arrive in the same frame.
+  // The stylesheet starts the progress bar at width: 0. Give it a full-width
+  // layout box, then animate only its compositor-friendly transform.
   const progress = $('#progress');
   let progressFrame = 0;
-  const updateProgress = () => {
-    if (!progress || progressFrame) return;
-    progressFrame = window.requestAnimationFrame(() => {
-      progressFrame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const fraction = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      progress.style.transform = `scaleX(${fraction})`;
-    });
-  };
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  window.addEventListener('resize', updateProgress, { passive: true });
-  updateProgress();
+  if (progress) {
+    progress.style.width = '100%';
+    progress.style.transformOrigin = 'left center';
+    const updateProgress = () => {
+      if (progressFrame) return;
+      progressFrame = window.requestAnimationFrame(() => {
+        progressFrame = 0;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        progress.style.transform = `scaleX(${ratio})`;
+      });
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    updateProgress();
+  }
 
-  // Reveal sections progressively, but never leave content hidden if motion is
-  // disabled or IntersectionObserver is unavailable.
+  // Reveal animation is progressive enhancement. Keep every section visible if
+  // motion is reduced or observers are not supported.
   const revealItems = $$('.reveal');
   if ('IntersectionObserver' in window && !reduceMotion) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -56,15 +46,17 @@
     revealItems.forEach(item => item.classList.add('visible'));
   }
 
-  // Count-up metrics; values are still available immediately to assistive
-  // technology and browsers without IntersectionObserver.
+  // Keep the factual end value in the document from first paint (and for
+  // assistive technology), then animate the visual count when it enters view.
   const counters = $$('.counter');
-  const setCounter = element => {
+  const counterValue = element => {
     const target = Number(element.dataset.target);
-    if (Number.isFinite(target)) {
-      element.textContent = `${target}${element.dataset.suffix || ''}`;
-    }
+    return Number.isFinite(target) ? `${target}${element.dataset.suffix || ''}` : null;
   };
+  counters.forEach(element => {
+    const value = counterValue(element);
+    if (value !== null) element.textContent = value;
+  });
   if ('IntersectionObserver' in window && !reduceMotion) {
     const countObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
@@ -89,62 +81,81 @@
       });
     }, { threshold: 0.45 });
     counters.forEach(counter => countObserver.observe(counter));
-  } else {
-    counters.forEach(setCounter);
   }
 
-  // Generic, data-driven filtering. Using the item classes rather than fixed
-  // grid IDs keeps this working as the page structure evolves.
+  // Expose existing skill-bar levels to assistive technology, sourced from the
+  // same --level values that control the visual bars (never a second hardcoded value).
+  $$('.skill .track i').forEach(bar => {
+    const rawLevel = bar.style.getPropertyValue('--level').trim();
+    const value = Number.parseFloat(rawLevel);
+    if (!Number.isFinite(value)) return;
+    const track = bar.closest('.track');
+    if (!track) return;
+    track.setAttribute('role', 'progressbar');
+    track.setAttribute('aria-label', `${bar.closest('.skill')?.querySelector('b')?.textContent.trim() || 'Skill'} level`);
+    track.setAttribute('aria-valuemin', '0');
+    track.setAttribute('aria-valuemax', '100');
+    track.setAttribute('aria-valuenow', String(value));
+  });
+
+  // Filter transitions are cancellable so rapid filter changes cannot leave a
+  // card hidden by an obsolete transition callback.
   const setupFilter = (buttonSelector, itemSelector, dataKey, allValue) => {
     const buttons = $$(buttonSelector);
     const items = $$(itemSelector);
     if (!buttons.length || !items.length) return;
+    const timers = new WeakMap();
 
-    buttons.forEach(button => {
-      button.addEventListener('click', () => {
-        const filter = button.dataset[dataKey];
-        buttons.forEach(candidate => {
-          const active = candidate === button;
-          candidate.classList.toggle('active', active);
-          candidate.setAttribute('aria-pressed', String(active));
-        });
-
-        items.forEach(item => {
-          const shouldShow = filter === allValue || item.dataset.category === filter;
-          item.classList.add('filter-item');
-          if (!shouldShow) {
-            if (item.hidden) return;
-            if (reduceMotion) {
-              item.hidden = true;
-              return;
-            }
-            item.classList.add('is-leaving');
-            const finish = () => {
-              item.hidden = true;
-              item.classList.remove('is-leaving');
-            };
-            item.addEventListener('transitionend', finish, { once: true });
-            window.setTimeout(finish, 280);
-            return;
-          }
-
-          if (item.hidden) {
-            item.hidden = false;
-            if (!reduceMotion) {
-              item.classList.add('is-entering');
-              window.requestAnimationFrame(() => {
-                window.requestAnimationFrame(() => item.classList.remove('is-entering'));
-              });
-            }
-          }
-        });
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const filter = button.dataset[dataKey];
+      buttons.forEach(candidate => {
+        const active = candidate === button;
+        candidate.classList.toggle('active', active);
+        candidate.setAttribute('aria-pressed', String(active));
       });
-    });
+
+      items.forEach(item => {
+        const pending = timers.get(item);
+        if (pending) {
+          window.clearTimeout(pending);
+          timers.delete(item);
+        }
+        item.removeEventListener('transitionend', item._filterTransitionEnd);
+        const shouldShow = filter === allValue || item.dataset.category === filter;
+
+        if (shouldShow) {
+          const wasHidden = item.hidden;
+          item.hidden = false;
+          item.classList.remove('is-leaving');
+          if (wasHidden && !reduceMotion) {
+            item.classList.add('filter-item', 'is-entering');
+            window.requestAnimationFrame(() => window.requestAnimationFrame(() => item.classList.remove('is-entering')));
+          }
+          return;
+        }
+
+        if (item.hidden) return;
+        if (reduceMotion) {
+          item.hidden = true;
+          return;
+        }
+        item.classList.add('filter-item', 'is-leaving');
+        const finish = () => {
+          item.hidden = true;
+          item.classList.remove('is-leaving');
+          timers.delete(item);
+        };
+        item._filterTransitionEnd = event => {
+          if (event.target === item && event.propertyName === 'opacity') finish();
+        };
+        item.addEventListener('transitionend', item._filterTransitionEnd);
+        timers.set(item, window.setTimeout(finish, 300));
+      });
+    }));
   };
   setupFilter('[data-skill-filter]', '.skill', 'skillFilter', 'all');
   setupFilter('[data-project-filter]', '.project', 'projectFilter', 'all');
 
-  // Keep the active navigation item aligned with the section currently in view.
   const navLinks = $$('.navlinks a');
   const sections = $$('main section[id]');
   if ('IntersectionObserver' in window && navLinks.length && sections.length) {
@@ -162,23 +173,16 @@
     sections.forEach(section => navObserver.observe(section));
   }
 
-  // Typewriter detail is decorative: the complete, meaningful sentence remains
-  // readable if JavaScript or animation is unavailable.
+  // Typewriter copy is decorative; static HTML remains useful without motion.
   const typed = $('#typed');
+  let typingTimer = 0;
+  const words = ['resilient operations', 'security-first programs', 'high-trust teams', 'measurable outcomes', 'applied technology'];
   if (typed && !reduceMotion) {
-    const words = [
-      'resilient operations',
-      'security-first programs',
-      'high-trust teams',
-      'measurable outcomes',
-      'applied technology'
-    ];
     let wordIndex = 0;
     let characterIndex = words[0].length;
     let deleting = true;
-    let typeTimer = 0;
     const type = () => {
-      if (document.hidden) return;
+      if (document.hidden || reduceMotion) return;
       const word = words[wordIndex];
       characterIndex += deleting ? -1 : 1;
       typed.textContent = word.slice(0, Math.max(0, characterIndex));
@@ -191,38 +195,32 @@
         deleting = true;
         delay = 1450;
       }
-      typeTimer = window.setTimeout(type, delay);
+      typingTimer = window.setTimeout(type, delay);
     };
-    typeTimer = window.setTimeout(type, 1500);
+    typingTimer = window.setTimeout(type, 1500);
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) window.clearTimeout(typeTimer);
-      else typeTimer = window.setTimeout(type, 250);
+      window.clearTimeout(typingTimer);
+      if (!document.hidden && !reduceMotion) typingTimer = window.setTimeout(type, 250);
     });
   }
 
-  // Lightweight canvas decoration. Work is paused off-screen/in background,
-  // and squared distances avoid a square root for every point pair.
+  // Low-cost decorative canvas: capped point count, throttled to ~30fps, and
+  // paused while hidden or outside the viewport.
   const canvas = $('#constellation');
   const context = canvas?.getContext?.('2d');
   if (canvas && context && !reduceMotion) {
     let width = 0;
     let height = 0;
     let points = [];
-    let animationId = 0;
-    let frame = 0;
+    let frameId = 0;
+    let lastFrame = 0;
     let inViewport = true;
-    let disposed = false;
     const maxDistance = 105;
-    const maxDistanceSquared = maxDistance * maxDistance;
-
-    const canRun = () => !disposed && inViewport && !document.hidden;
+    const maxDistanceSquared = maxDistance ** 2;
+    const canRun = () => !document.hidden && inViewport && !reduceMotion;
     const stop = () => {
-      if (!animationId) return;
-      window.cancelAnimationFrame(animationId);
-      animationId = 0;
-    };
-    const schedule = () => {
-      if (canRun() && !animationId) animationId = window.requestAnimationFrame(draw);
+      if (frameId) window.cancelAnimationFrame(frameId);
+      frameId = 0;
     };
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -240,11 +238,16 @@
         vx: (Math.random() - 0.5) * 0.22,
         vy: (Math.random() - 0.5) * 0.22
       }));
-      schedule();
+      if (canRun() && !frameId) frameId = window.requestAnimationFrame(draw);
     };
-    function draw() {
-      animationId = 0;
+    const draw = now => {
+      frameId = 0;
       if (!canRun() || !width || !height) return;
+      if (now - lastFrame < 32) {
+        frameId = window.requestAnimationFrame(draw);
+        return;
+      }
+      lastFrame = now;
       context.clearRect(0, 0, width, height);
       for (let i = 0; i < points.length; i++) {
         const point = points[i];
@@ -269,35 +272,34 @@
           }
         }
       }
-      // 30fps is sufficient for a background effect and cuts rendering work.
-      if (++frame % 2 === 0) schedule();
-      else animationId = window.requestAnimationFrame(() => {
-        animationId = 0;
-        schedule();
-      });
-    }
-
+      frameId = window.requestAnimationFrame(draw);
+    };
     window.addEventListener('resize', resize, { passive: true });
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stop();
-      else schedule();
+      if (!canRun()) stop();
+      else if (!frameId) frameId = window.requestAnimationFrame(draw);
     });
     if ('IntersectionObserver' in window) {
       const canvasObserver = new IntersectionObserver(([entry]) => {
         inViewport = entry.isIntersecting;
-        if (inViewport) schedule();
-        else stop();
+        if (inViewport && canRun() && !frameId) frameId = window.requestAnimationFrame(draw);
+        else if (!inViewport) stop();
       });
       canvasObserver.observe(canvas);
     }
     resize();
   }
 
-  // If the visitor changes their system motion preference while the page is
-  // open, immediately remove any in-progress reveal concealment.
   const onMotionPreferenceChange = event => {
     reduceMotion = event.matches;
-    if (reduceMotion) revealItems.forEach(item => item.classList.add('visible'));
+    if (reduceMotion) {
+      revealItems.forEach(item => item.classList.add('visible'));
+      window.clearTimeout(typingTimer);
+      if (canvas) {
+        // A reduced-motion preference change also stops any running canvas work.
+        canvas.dispatchEvent(new Event('motion-reduction-request'));
+      }
+    }
   };
   if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionPreferenceChange);
   else if (motionQuery.addListener) motionQuery.addListener(onMotionPreferenceChange);
