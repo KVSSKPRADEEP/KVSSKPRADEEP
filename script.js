@@ -105,25 +105,33 @@
     counters.forEach(animateCounter);
   }
 
-  document.querySelectorAll('[data-skill-filter]').forEach((button) => {
-    button.addEventListener('click', () => {
-      document.querySelectorAll('[data-skill-filter]').forEach((item) => item.classList.toggle('active', item === button));
-      const filter = button.dataset.skillFilter;
-      document.querySelectorAll('#skillGrid .skill').forEach((card) => {
-        card.hidden = filter !== 'all' && card.dataset.category !== filter;
+  const setFilterGroup = (buttons, cards, dataKey) => {
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset[dataKey];
+        buttons.forEach((item) => {
+          const selected = item === button;
+          item.classList.toggle('active', selected);
+          item.setAttribute('aria-pressed', String(selected));
+        });
+        cards.forEach((card) => {
+          card.hidden = filter !== 'all' && card.dataset.category !== filter;
+        });
       });
     });
-  });
+  };
 
-  document.querySelectorAll('[data-project-filter]').forEach((button) => {
-    button.addEventListener('click', () => {
-      document.querySelectorAll('[data-project-filter]').forEach((item) => item.classList.toggle('active', item === button));
-      const filter = button.dataset.projectFilter;
-      document.querySelectorAll('#projectGrid .project').forEach((card) => {
-        card.classList.toggle('hide', filter !== 'all' && card.dataset.category !== filter);
-      });
-    });
-  });
+  // Support the page's existing markup as well as the optional grid IDs.
+  setFilterGroup(
+    document.querySelectorAll('[data-skill-filter]'),
+    document.querySelectorAll('#skillGrid .skill, .skills .skill'),
+    'skillFilter',
+  );
+  setFilterGroup(
+    document.querySelectorAll('[data-project-filter]'),
+    document.querySelectorAll('#projectGrid .project, .project-grid .project'),
+    'projectFilter',
+  );
 
   document.querySelectorAll('.stat strong').forEach((metric) => {
     [...metric.childNodes].forEach((node) => {
