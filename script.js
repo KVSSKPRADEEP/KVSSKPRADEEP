@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const addStyle = (css) => {
     const style = document.createElement('style');
     style.textContent = css;
@@ -15,6 +17,12 @@
       .navlinks::-webkit-scrollbar { display: none; }
       .availability { margin-left: auto; font-size: .68rem; }
     }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
   `);
 
   const nav = document.querySelector('.navlinks');
@@ -25,9 +33,21 @@
     nav.append(contactLink);
   }
 
-  // The page's inline script may be blocked by a strict Content Security Policy.
-  // Reveal content here as a safe fallback so sections never remain transparent.
-  document.querySelectorAll('.reveal').forEach((section) => section.classList.add('visible'));
+  // Reveal sections as they enter the viewport. The inline page script is
+  // intentionally blocked by the site's strict script-src 'self' policy.
+  const revealItems = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach((section) => section.classList.add('visible'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((section) => revealObserver.observe(section));
+  }
 
   const progress = document.getElementById('progress');
   const updateProgress = () => {
@@ -39,10 +59,40 @@
   window.addEventListener('resize', updateProgress, { passive: true });
   updateProgress();
 
-  document.querySelectorAll('.counter').forEach((counter) => {
+  // Animate metric values when they become visible.
+  const counters = document.querySelectorAll('.counter');
+  const setCounter = (counter, value) => {
+    counter.textContent = `${value}${counter.dataset.suffix || ''}`;
+  };
+  const animateCounter = (counter) => {
     const target = Number(counter.dataset.target);
-    if (Number.isFinite(target)) counter.textContent = `${target}${counter.dataset.suffix || ''}`;
-  });
+    if (!Number.isFinite(target)) return;
+    if (reduceMotion) {
+      setCounter(counter, target);
+      return;
+    }
+    const duration = 1100;
+    const start = performance.now();
+    const tick = (now) => {
+      const progressValue = Math.min((now - start) / duration, 1);
+      const eased = 1 - (1 - progressValue) ** 3;
+      setCounter(counter, Math.round(target * eased));
+      if (progressValue < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach((counter) => counterObserver.observe(counter));
+  } else {
+    counters.forEach(animateCounter);
+  }
 
   document.querySelectorAll('[data-skill-filter]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -73,7 +123,6 @@
         if (part === '%') {
           const suffix = document.createElement('span');
           suffix.className = 'metric-suffix';
-          suffix.style.fontSize = 'inherit';
           suffix.textContent = part;
           fragment.append(suffix);
         } else if (part) {
@@ -83,4 +132,95 @@
       node.replaceWith(fragment);
     });
   });
+
+  // Type the rotating hero phrase; honor the operating system motion setting.
+  const typed = document.getElementById('typed');
+  if (typed && !reduceMotion) {
+    const words = ['resilient operations', 'security-first programs', 'high-trust teams', 'measurable outcomes', 'applied technology'];
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    const typeNext = () => {
+      const word = words[wordIndex];
+      charIndex += deleting ? -1 : 1;
+      typed.textContent = word.slice(0, charIndex);
+      let delay = deleting ? 45 : 85;
+      if (!deleting && charIndex === word.length) {
+        deleting = true;
+        delay = 1400;
+      } else if (deleting && charIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        delay = 350;
+      }
+      window.setTimeout(typeNext, delay);
+    };
+    typeNext();
+  }
+
+  // Draw the lightweight animated hero constellation.
+  const canvas = document.getElementById('constellation');
+  const context = canvas && canvas.getContext('2d');
+  if (canvas && context && !reduceMotion) {
+    let points = [];
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+
+    const resizeCanvas = () => {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      points = Array.from({ length: Math.min(54, Math.floor(width / 20)) }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+      }));
+    };
+
+    const draw = () => {
+      context.clearRect(0, 0, width, height);
+      points.forEach((point, index) => {
+        point.x += point.vx;
+        point.y += point.vy;
+        if (point.x < 0 || point.x > width) point.vx *= -1;
+        if (point.y < 0 || point.y > height) point.vy *= -1;
+        context.fillStyle = 'rgba(133,179,255,.62)';
+        context.beginPath();
+        context.arc(point.x, point.y, 1.5, 0, Math.PI * 2);
+        context.fill();
+        for (let otherIndex = index + 1; otherIndex < points.length; otherIndex += 1) {
+          const other = points[otherIndex];
+          const dx = point.x - other.x;
+          const dy = point.y - other.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < 105) {
+            context.strokeStyle = `rgba(98,225,210,${(1 - distance / 105) * 0.16})`;
+            context.lineWidth = 1;
+            context.beginPath();
+            context.moveTo(point.x, point.y);
+            context.lineTo(other.x, other.y);
+            context.stroke();
+          }
+        }
+      });
+      frame = window.requestAnimationFrame(draw);
+    };
+
+    resizeCanvas();
+    draw();
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        window.cancelAnimationFrame(frame);
+      } else {
+        frame = window.requestAnimationFrame(draw);
+      }
+    });
+  }
 })();
