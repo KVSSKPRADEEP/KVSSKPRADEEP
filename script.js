@@ -19,8 +19,20 @@
 
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Reveal the initials in the hero name from left to right. */
+    .hero h1 em.initials-reveal {
+      display: inline-block;
+      animation: initials-reveal 1.15s cubic-bezier(.2,.75,.25,1) both;
+    }
+    @keyframes initials-reveal {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
+      .hero h1 em.initials-reveal { animation: none; }
     }
 
     /* Give all four impact figures one clear, consistent size. Labels remain unchanged. */
@@ -28,6 +40,9 @@
     .stats .stat strong .counter,
     .stats .stat strong .metric-suffix { font-size: inherit; }
   `);
+
+  const initials = document.querySelector('.hero h1 em');
+  if (initials) initials.classList.add('initials-reveal');
 
   // Remove a mistakenly pasted CSS snippet if it was parsed as visible page text.
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
