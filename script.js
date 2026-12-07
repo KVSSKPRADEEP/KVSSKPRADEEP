@@ -19,7 +19,7 @@
     html { scroll-behavior:smooth; }
     .reveal { opacity:0; transform:translate3d(0,20px,0); transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.25,1); }
     .reveal.visible { opacity:1; transform:translate3d(0,0,0); }
-    .reveal.visible > .stats > *,.reveal.visible > .two-col > *,.reveal.visible > .timeline > *,.reveal.visible > .project-grid > *,.reveal.visible > .skills-grid > *,.reveal.visible > .internship-grid > *,.reveal.visible > .research-grid > *,.reveal.visible > .achievement-grid > *,.reveal.visible > .credential-grid > * { animation:card-arrive .5s both cubic-bezier(.2,.7,.25,1); animation-delay:calc(var(--stagger,0) * 45ms); }
+    .reveal.visible > .stats > *,.reveal.visible > .two-col > *,.reveal.visible > .timeline > *,.reveal.visible > .project-grid > *,.reveal.visible > .skills-grid > *,.reveal.visible > .internship-grid > *,.reveal.visible > .publication-grid > *,.reveal.visible > .achievement-grid > *,.reveal.visible > .credential-grid > * { animation:card-arrive .55s both; animation-delay:calc(var(--stagger,0) * 55ms) }
     @keyframes card-arrive { from { opacity:.4; transform:translate3d(0,10px,0) } to { opacity:1; transform:translate3d(0,0,0) } }
     .hero-content > * { animation:hero-enter .7s both cubic-bezier(.2,.75,.25,1); }
     .hero-content > :nth-child(2){animation-delay:.08s}.hero-content > :nth-child(3){animation-delay:.15s}.hero-content > :nth-child(4){animation-delay:.22s}.hero-content > :nth-child(5){animation-delay:.29s}
@@ -27,7 +27,7 @@
     .hero h1 em.initials-reveal { display:inline-block; animation:initials-reveal 1.05s cubic-bezier(.2,.75,.25,1) both }
     @keyframes initials-reveal { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0 0 0 0) } }
     .motion-card { position:relative; isolation:isolate; overflow:hidden; transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease }
-    .motion-card::after { content:''; position:absolute; z-index:-1; inset:0; pointer-events:none; opacity:0; background:radial-gradient(320px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(98,225,210,.10),transparent 70%); transition:opacity .25s ease }
+    .motion-card::after { content:''; position:absolute; z-index:-1; inset:0; pointer-events:none; opacity:0; background:radial-gradient(320px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(98,225,210,.08),transparent 70%); transition:opacity .24s ease }
     .motion-card:hover { transform:translateY(-3px); border-color:rgba(98,225,210,.4); box-shadow:0 14px 34px rgba(0,0,0,.18) }
     .motion-card:hover::after { opacity:1 }
     .navlinks a { position:relative }
@@ -37,11 +37,11 @@
     .stats .stat strong { font-size:clamp(2.25rem,4vw,3rem); line-height:1.05 }
     .stats .stat strong .counter,.stats .stat strong .metric-suffix { font-size:inherit }
     .project-overview-trigger { margin-top:15px; cursor:pointer; font:inherit }
-    .project-dialog { width:min(660px,calc(100% - 28px)); max-height:min(82vh,760px); overflow:auto; padding:0; color:var(--text); background:var(--surface,#0c1a2b); border:1px solid rgba(133,179,255,.32); border-radius:18px; box-shadow:0 28px 90px rgba(0,0,0,.6) }
+    .project-dialog { width:min(660px,calc(100% - 28px)); max-height:min(82vh,760px); overflow:auto; padding:0; color:var(--text); background:var(--surface,#0c1a2b); border:1px solid rgba(133,179,255,.25); border-radius:18px; box-shadow:0 24px 80px rgba(0,0,0,.5) }
     .project-dialog::backdrop { background:rgba(2,8,16,.78); backdrop-filter:blur(5px) }
     .dialog-inner { padding:clamp(22px,5vw,36px) }
     .dialog-top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px }
-    .dialog-close { width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; border:1px solid var(--line); border-radius:10px; background:transparent; color:var(--text); cursor:pointer; font-size:1.2rem }
+    .dialog-close { width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; border:1px solid var(--line); border-radius:10px; background:transparent; color:var(--text); cursor:pointer }
     .dialog-close:hover { border-color:var(--cyan); color:var(--cyan) }
     .dialog-meta { color:var(--blue); font:.76rem ui-monospace,monospace; text-transform:uppercase; letter-spacing:.04em }
     .dialog-inner h2 { margin:8px 0 14px; font-size:clamp(1.45rem,4vw,2rem); line-height:1.15 }
@@ -52,6 +52,7 @@
     .dialog-tags span { border:1px solid var(--line); border-radius:7px; padding:4px 9px; color:var(--muted); font-size:.75rem }
     .project[hidden] { display:none !important }
     .filter-btn[aria-pressed='true'] { color:var(--text); border-color:var(--cyan); background:rgba(98,225,210,.1) }
+    .rating-note { grid-column:1 / -1; margin:0; }
 
     /* Education and credentials: calm, grouped, scan-friendly layout. */
     #education .section-head { margin-bottom:30px }
@@ -59,7 +60,7 @@
     #education .credential-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:stretch }
     #education .education-group { min-width:0; padding:20px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(150deg,rgba(16,34,57,.8),rgba(10,22,37,.9)) }
     #education .education-group-head { display:flex; align-items:center; gap:11px; min-height:45px; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:5px }
-    #education .education-icon { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; border:1px solid rgba(98,225,210,.22); border-radius:11px; color:var(--cyan); background:rgba(98,225,210,.07) }
+    #education .education-icon { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; border:1px solid rgba(98,225,210,.22); border-radius:11px; color:var(--cyan); background:rgba(98,225,210,.06) }
     #education .education-icon svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round }
     #education .education-group-title { margin:0; color:var(--text); font-size:.92rem; line-height:1.25 }
     #education .education-count { margin-left:auto; color:var(--muted); font: .68rem ui-monospace,monospace; white-space:nowrap }
@@ -110,6 +111,12 @@
       const items = document.createElement('div');
       items.className = 'education-items';
       const matched = cards.filter((card) => group.match.test(card.textContent));
+      if (/Education & officer training/.test(group.title)) {
+        matched.sort((a, b) => {
+          const latestYear = (card) => Math.max(...(card.textContent.match(/20\d{2}/g) || ['0']).map(Number));
+          return latestYear(b) - latestYear(a);
+        });
+      }
       count.textContent = `${String(index + 1).padStart(2, '0')} · ${matched.length}`;
       heading.append(icon, title, count);
       container.append(heading, items);
@@ -142,6 +149,24 @@
     }
   }
 
+  // Keep the rating scale immediately after the self-rated skills and order each rating table from highest to lowest.
+  const skillsGrid = document.querySelector('#capabilities .skills-grid');
+  const ratingNote = document.querySelector('#capabilities .rating-note');
+  if (skillsGrid) {
+    skillsGrid.querySelectorAll('.skill-card').forEach((card) => {
+      const rows = [...card.querySelectorAll('.skill-row')];
+      rows.sort((a, b) => {
+        const score = (row) => Number(row.querySelector('strong')?.textContent.match(/\d+(?=\s*\/\s*5)/)?.[0] || 0);
+        return score(b) - score(a);
+      });
+      rows.forEach((row) => card.append(row));
+    });
+    if (ratingNote) {
+      const lastRatedCard = [...skillsGrid.querySelectorAll('.skill-card')].filter((card) => card.querySelector('.skill-row')).at(-1);
+      if (lastRatedCard) lastRatedCard.after(ratingNote);
+    }
+  }
+
   const heroMeta = document.querySelector('.hero-meta');
   if (heroMeta) {
     const locationPill = [...heroMeta.querySelectorAll('.pill')].find((item) => /Hyderabad/i.test(item.textContent));
@@ -154,7 +179,7 @@
     }
   }
   document.querySelectorAll('#contact p').forEach((paragraph) => {
-    if (/Based in Hyderabad/i.test(paragraph.textContent)) paragraph.textContent = paragraph.textContent.replace(/Based in Hyderabad; open to Bengaluru and hybrid opportunities\.?/i, 'Based in Hyderabad; open to Bengaluru · Mode: Hybrid.');
+    if (/Based in Hyderabad/i.test(paragraph.textContent)) paragraph.textContent = paragraph.textContent.replace(/Based in Hyderabad; open to Bengaluru and hybrid opportunities\.?/i, 'Based in Hyderabad; open to Bengaluru and hybrid opportunities.');
   });
 
   const nav = document.querySelector('.navlinks');
@@ -169,7 +194,7 @@
     if (/Center of Excellence Intern/i.test(role) && internshipGrid) {
       const card = document.createElement('article');
       card.className = 'internship';
-      card.innerHTML = '<div class="meta">ANTWALK · BENGALURU · DEC 2021–SEP 2022</div><h3>Center of Excellence Intern</h3><p>Supported role-readiness and training programs for corporate professionals, assisting with scheduling, participant and stakeholder coordination, and progress reporting.</p><div class="internship-tags"><span>Program operations</span><span>Training readiness</span><span>Stakeholder coordination</span></div>';
+      card.innerHTML = '<div class="meta">ANTWALK · BENGALURU · DEC 2021–SEP 2022</div><h3>Center of Excellence Intern</h3><p>Supported role-readiness and training programs for corporate professionals through program coordination, learning operations and participant support.</p>';
       internshipGrid.append(card);
     }
     item.remove();
@@ -191,7 +216,7 @@
   const revealItems = document.querySelectorAll('.reveal');
   if (reduceMotion || !('IntersectionObserver' in window)) revealItems.forEach((element) => element.classList.add('visible'));
   else {
-    revealItems.forEach((element) => element.querySelectorAll(':scope > .stats > *,:scope > .two-col > *,:scope > .timeline > *,:scope > .project-grid > *,:scope > .skills-grid > *,:scope > .internship-grid > *,:scope > .research-grid > *,:scope > .achievement-grid > *,:scope > .credential-grid > *').forEach((child, index) => child.style.setProperty('--stagger', Math.min(index, 7))));
+    revealItems.forEach((element) => element.querySelectorAll(':scope > .stats > *,:scope > .two-col > *,:scope > .timeline > *,:scope > .project-grid > *,:scope > .skills-grid > *,:scope > .internship-grid > *,:scope > .publication-grid > *,:scope > .achievement-grid > *,:scope > .credential-grid > *').forEach((child, index) => child.style.setProperty('--stagger', index)));
     const observer = new IntersectionObserver((entries, instance) => entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('visible'); instance.unobserve(entry.target);
@@ -228,7 +253,7 @@
       const description = card.querySelector(':scope > p')?.textContent.trim() || '';
       const score = card.querySelector('.csat')?.textContent.trim() || '';
       const tags = [...card.querySelectorAll('.tags .tag')].map((tag) => tag.textContent.trim()).filter(Boolean);
-      const trigger = document.createElement('button'); trigger.type = 'button'; trigger.className = 'btn project-overview-trigger'; trigger.textContent = 'View project overview ↗'; trigger.setAttribute('aria-label', `View overview for ${title}`); card.append(trigger);
+      const trigger = document.createElement('button'); trigger.type = 'button'; trigger.className = 'btn project-overview-trigger'; trigger.textContent = 'View project overview ↗'; trigger.setAttribute('aria-haspopup', 'dialog'); card.append(trigger);
       trigger.addEventListener('click', () => {
         const inner = document.createElement('div'); inner.className = 'dialog-inner';
         const top = document.createElement('div'); top.className = 'dialog-top';
@@ -236,7 +261,7 @@
         const h2 = document.createElement('h2'); h2.id = 'projectDialogTitle'; h2.textContent = title; heading.append(meta, h2);
         const close = document.createElement('button'); close.type = 'button'; close.className = 'dialog-close'; close.setAttribute('aria-label', 'Close project overview'); close.textContent = '×'; close.addEventListener('click', closeDialog); top.append(heading, close);
         const summary = document.createElement('p'); summary.textContent = description; inner.append(top, summary);
-        if (score) { const result = document.createElement('div'); result.className = 'dialog-result'; const label = document.createElement('strong'); label.textContent = 'Outcome / cohort feedback'; const value = document.createElement('span'); value.textContent = `${score}. Cohort-based feedback; typical cohort size: 40–55 participants.`; result.append(label, value); inner.append(result); }
+        if (score) { const result = document.createElement('div'); result.className = 'dialog-result'; const label = document.createElement('strong'); label.textContent = 'Outcome / cohort feedback'; result.append(label, score); inner.append(result); }
         if (tags.length) { const list = document.createElement('div'); list.className = 'dialog-tags'; tags.forEach((text) => { const tag = document.createElement('span'); tag.textContent = text; list.append(tag); }); inner.append(list); }
         dialog.replaceChildren(inner); dialog.showModal(); close.focus();
       });
@@ -282,7 +307,7 @@
     requestAnimationFrame(tick);
   };
   if ('IntersectionObserver' in window && !reduceMotion) {
-    const observer = new IntersectionObserver((entries, instance) => entries.forEach((entry) => { if (entry.isIntersecting) { animateCounter(entry.target); instance.unobserve(entry.target); } }), { threshold:.55 });
+    const observer = new IntersectionObserver((entries, instance) => entries.forEach((entry) => { if (entry.isIntersecting) { animateCounter(entry.target); instance.unobserve(entry.target); } }), { threshold:.35 });
     counters.forEach((counter) => observer.observe(counter));
   } else counters.forEach(animateCounter);
 
@@ -319,7 +344,7 @@
       points.forEach((point,index) => {
         point.x += point.vx*delta; point.y += point.vy*delta; if (point.x<0||point.x>width) point.vx *= -1; if (point.y<0||point.y>height) point.vy *= -1;
         context.fillStyle='rgba(133,179,255,.62)'; context.beginPath(); context.arc(point.x,point.y,1.35,0,Math.PI*2); context.fill();
-        for (let j=index+1;j<points.length;j+=1) { const other=points[j]; const dx=point.x-other.x; const dy=point.y-other.y; const dist2=dx*dx+dy*dy; if(dist2<105*105){const distance=Math.sqrt(dist2);context.strokeStyle=`rgba(98,225,210,${(1-distance/105)*.15})`;context.lineWidth=1;context.beginPath();context.moveTo(point.x,point.y);context.lineTo(other.x,other.y);context.stroke();} }
+        for (let j=index+1;j<points.length;j+=1) { const other=points[j]; const dx=point.x-other.x; const dy=point.y-other.y; const dist2=dx*dx+dy*dy; if(dist2<105*105){const distance=Math.sqrt(dist2);context.strokeStyle=`rgba(98,225,210,${(1-distance/105)*.12})`;context.lineWidth=.7;context.beginPath();context.moveTo(point.x,point.y);context.lineTo(other.x,other.y);context.stroke();} }
       });
       frame=requestAnimationFrame(draw);
     };
